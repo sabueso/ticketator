@@ -73,17 +73,14 @@
             </div>
         <!-- /#page-wrapper -->
         <script>
-        console.log("oli")
-        $(document).ready(function(){
-          markdownfunction()
-
-        })
-        function markdownfunction(){
-          $(".content-markdown").each(function(){
-            console.log($(this).text())
-            $(this).html(marked($(this).text()))
+          $(document).ready(function(){
+            markdownfunction()
           })
-        }
+          function markdownfunction(){
+            $(".content-markdown").each(function(){
+              $(this).html(marked($(this).text()))
+            })
+          }
         </script>
         <footer>
           <div class="pull-right">
