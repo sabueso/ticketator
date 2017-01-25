@@ -7,7 +7,7 @@
 # Custom
 tmp/
 media/
-/static/
+/static/images/
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

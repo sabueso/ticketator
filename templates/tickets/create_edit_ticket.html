@@ -335,7 +335,7 @@
                                                     <span class="pull-right" style="margin-top: 10px;">{{comm.date|date:'d-m-Y H:i'}}</span>
                                                     <h5>{{comm.user_rel.first_name}} {{comm.user_rel.last_name}}</h5>
                                                     <div class="well">
-                                                    <p class="message">{{comm.comment}}</p>
+                                                    <p class="message content-markdown">{{comm.comment}}</p>
                                                     <div class="comment-toolbar pull-right">
                                                          <input type="hidden" id="idPMessage" name="idPMessage" value="{{comm.id}}">
                                                           <a href="#" class="del-message" onClick="return false;">Delete comment</a>
