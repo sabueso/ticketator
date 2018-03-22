@@ -7,6 +7,7 @@
   <link href="{% static "vendors/ion.rangeSlider/css/ion.rangeSlider.css" %}" rel="stylesheet">
   <link href="{% static "vendors/ion.rangeSlider/css/ion.rangeSlider.skinFlat.css" %}" rel="stylesheet">
   <link href="{% static "css/ticket/view.css" %}" rel="stylesheet">
+  <link href="{% static 'css/labels/tagify.css' %}" rel="stylesheet" />
   {% include "dashboard/skel_css/pnotify_css" %}
 {%endblock%}
 
@@ -17,6 +18,7 @@
   <script src="{% static "vendors/ion.rangeSlider/js/ion.rangeSlider.min.js" %}"></script>
   <script type="text/javascript" src="{% static "js/tickets/tickets.js" %}"></script>
   {% include "dashboard/skel_js/pnotify_js" %}
+  <script type="text/javascript" src="{% static 'js/labels/tagify.js' %}"></script>
 {% endblock%}
 
 {% block content %}
@@ -252,7 +254,7 @@
                 <label>Labels:</label>
               </div>
               <div class="col-md-12 col-sm-12 col-xs-12 form-group">
-                {{ form_ticket.labels | addcss:"form-control" }}
+                {{ form_ticket.labels }}
               </div>
 
               {% if actual_files %}
@@ -448,3 +450,10 @@
 
 
 {%endblock%}
+
+{% block scripts %}
+<script>
+    var labels_input = document.querySelector('input[name=ticket-labels]'),
+    tagify = new Tagify(labels_input);
+</script>
+{% endblock %}
