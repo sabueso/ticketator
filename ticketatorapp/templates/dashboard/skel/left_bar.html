@@ -4,7 +4,7 @@
           <div class="left_col scroll-view">
             <div class="navbar nav_title" style="border: 0;">
                 <div class="profile">
-                <a href="/"><img src="{{logo}}" style="margin-left: 15px; margin-top: 8px; width: 110px; height: 45px;"></a>
+                <a href="{% url 'home' %}"><img src="{{logo}}" style="margin-left: 15px; margin-top: 8px; width: 110px; height: 45px;"></a>
                 </div>
             </div>
 
@@ -17,7 +17,7 @@
                 <ul class="nav side-menu">
 
                 <li>
-                    <a href="/"><i class="fa fa-home"></i> Dashoard <span class="fa"></span></a>
+                    <a href="{% url 'home' %}"><i class="fa fa-home"></i> Dashoard <span class="fa"></span></a>
                 </li>
                 <li>
                     <a href="/tickets/create"><i class="fa fa-plus"></i>Add ticket</a>
@@ -39,7 +39,7 @@
                 </li>
 
                 <li>
-                    <a href="/settings/queue"><i class="fa fa-barcode fa-fw"></i>  Queues<span class="fa arrow"></span></a>
+                    <a><i class="fa fa-barcode fa-fw"></i>  Queues<span class="fa arrow"></span></a>
                             <ul class="nav child_menu">
                                 {% all_queues_for_user perm_level='can_view' as queues %}
                                     {% for j in queues %}
@@ -50,13 +50,13 @@
                             </ul>
                 </li>
                 <li>
-                    <a href="/search"><i class="fa fa-search"></i> Search</a>
+                    <a href="{% url 'search' %}"><i class="fa fa-search"></i> Search</a>
                 </li>
                 <li style="opacity:0.2;">
                     <a href=""><i class="fa fa-desktop"></i>Inventory</a>
                 </li>
                 <li>
-                        <a href="/settings"><i class="fa fa-gear fa-fw"></i>Settings</a>
+                        <a href="{% url 'tickets-settings' %}"><i class="fa fa-gear fa-fw"></i>Settings</a>
                 </li>
                 </ul>
               </div>

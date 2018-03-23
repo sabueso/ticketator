@@ -15,27 +15,25 @@ from .views import (
     states as vstates,
     tickets as vtickets,
     users as vusers,
-
 )
 
-urlpatterns = [
 
+urlpatterns = [
     # Dashboard, main screen spotted
-    url(r'^$', index),
+    url(r'^$', index, name='home'),
 
     # Settings & utilities
     url(r'^settings/$', settings, name='tickets-settings'),
 
     # Auth
-    url(r'^login$', auth_views.login, {'template_name': 'auth/login.html'}, name='login'),
-
-    url(r'^logoff', auth_views.logout_then_login, name='logout'),
+    url(r'^login/$', auth_views.login, {'template_name': 'auth/login.html'}, name='login'),
+    url(r'^logout/$', auth_views.logout_then_login, name='logout'),
 
     # Users
     url(r'^settings/user/$', vusers.list_users, name='user-list'),
-    url(r'^settings/user/create', vusers.manage_user, name='user-create'),
-    url(r'^settings/user/(?P<user_id>\d+)?$', vusers.manage_user, name='user-edit'),
-    url(r'^settings/user/delete/(?P<user_id>\d+)?$', vusers.delete_user, name='user-delete'),
+    url(r'^settings/user/create/$', vusers.manage_user, name='user-create'),
+    url(r'^settings/user/(?P<user_id>\d+)/$', vusers.manage_user, name='user-edit'),
+    url(r'^settings/user/delete/(?P<user_id>\d+)/$', vusers.delete_user, name='user-delete'),
     url(r'^settings/user/set_togglenavbar/$',
         vusers.set_collapsednavbar_jx, name='user-set-collapsednavbar'),
 
@@ -69,7 +67,7 @@ urlpatterns = [
     url(r'^settings/priorities/(?P<priority_id>\d+)?$',
         vpriorities.manage_priority, name='priority-edit'),
 
-    # queues
+    # Queues
     url(r'^settings/queue/$', vqueues.list_queues, name='queues-list'),
     url(r'^settings/queue/create', vqueues.manage_queue, name='queues-create'),
     url(r'^settings/queue/delete/(?P<queue_id>\d+)?$', vqueues.delete_queue, name='queue-delete'),
@@ -77,16 +75,15 @@ urlpatterns = [
 
     # Tickets
     url(r'^tickets/(?P<assigned_state>\d+)?$$', vtickets.list_tickets, name='tickets-list'),
-    url(r'^tickets/labels/(?P<label>\w+)$', vtickets.list_tickets_label, name='tickets-list-label'),
+    url(r'^tickets/labels/(?P<label>\w+)/$', vtickets.list_tickets_label,
+        name='tickets-list-label'),
     url(r'^tickets/create', vtickets.manage_ticket, name='tickets-create'),
     url(r'^tickets/edit/(?P<ticket_id>\d+)?$',
         vtickets.manage_ticket, name='tickets-edit'),
     url(r'^tickets/view/(?P<ticket_id>\d+)?$',
         vtickets.view_ticket, name='view_ticket'),
-
     url(r'^tickets/delete/(?P<ticket_id>\d+)?$', vtickets.delete_ticket, name='tickets-delete'),
-    # Listing tickets
-    # url(r'^tickets/list/?/?$', vtickets.list_tickets, name='tickets-list-state'),
+
     # Filtering states
     url(r'^tickets/state/(?P<state_id>\d+)?$', vtickets.list_tickets, name='tickets-list-state'),
     # Filtering queues

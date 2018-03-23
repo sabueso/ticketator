@@ -61,7 +61,7 @@ def delete_user(request, user_id=None):
         if user_id:
             actual_user = get_object_or_404(User, pk=user_id)
             actual_user.delete()
-            return redirect("/settings/user")
+            return redirect('user-list')
         else:
             return HttpResponse("User is not found")
 
