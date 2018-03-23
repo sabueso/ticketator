@@ -29,25 +29,14 @@
                                         <tr>
                                             <th>ID</th>
                                             <th class="text-center">Name</th>
-                                            <!-- <th>Name</th>
-                                            <th>Surname</th>
-                                            <th class="text-center" width="5px">Active</th>
-                                            <th class="text-center" >Email</th>
-                                            <th class="text-center" >Added</th>
-                                            <th class="text-center" >Staff</th> -->
                                         </tr>
                                     </thead>
                                     <tbody>
                                     	{% for group in group_list %}
                                     	<tr class="odd gradeX">
-                                    	<td><a href="{% url 'group-edit' group.id %}">{{ group.id }}</a></td>
-                                    	<td class="text-center">{{ group.name }}</td>
-                                    	<!-- <td>{{line.first_name}}</td>
-                                    	<td>{{line.last_name}}</td>
-                                    	<td class="text-center" >{% if line.is_active == True %}<i class="glyphicon glyphicon-ok"></i>{%else%}<i class="glyphicon glyphicon-remove"></i>{%endif%}</td>
-                                        <td class="text-center" >{{line.email}}</td>
-                                        <td class="text-center" >{{line.date_joined|date:"d/m/y m:h:s"}}</td>
-                                        <td class="text-center" >{{line.is_staff}}</td> -->
+                                        <td><a href="{% url 'group-edit' group.id %}">{{ group.id }}</a></td>
+                                        <td class="text-center">{{ group.name }}</td>
+                                      </tr>
                                     	{% endfor %}
                                     </tbody>
                                 </table>

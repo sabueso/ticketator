@@ -40,48 +40,49 @@
                                     <tbody>
                                     	{% for right in rights_list %}
                                         	<tr class="odd gradeX">
-                                        	<td><a href="{% url 'right-edit' right.id %}">{{right.id}}</a></td>
-                                            {% if right.grp_src %}
-                                        	<td class="text-center">{{right.grp_src}}</td>
-                                            {%else%}
-                                            <td class="text-center">-</td>
-                                            {% endif %}
-                                            {% if right.queue_dst %}
-                                            <td class="text-center">{{right.queue_dst}}</td>
-                                            {% else %}
-                                            <td class="text-center">-</td>
-                                            {% endif %}
-                                            {% if right.can_view == True %}
-                                                <td class="text-center"><i class="fa fa-check"></i></td>
-                                            {% else %}
-                                                <td class="text-center"><i class="fa fa-times"></i></td>
-                                            {% endif %}
-                                            {% if right.can_create == True %}
-                                                <td class="text-center"><i class="fa fa-check"></i></td>
-                                            {% else %}
-                                                <td class="text-center"><i class="fa fa-times"></i></td>
-                                            {% endif %}
-                                            {% if right.can_delete == True %}
-                                                <td class="text-center"><i class="fa fa-check"></i></td>
-                                            {% else %}
-                                                <td class="text-center"><i class="fa fa-times"></i></td>
-                                            {% endif %}
-                                            {% if right.can_edit == True %}
-                                                <td class="text-center"><i class="fa fa-check"></i></td>
-                                            {% else %}
-                                                <td class="text-center"><i class="fa fa-times"></i></td>
-                                            {% endif %}
-                                            {% if right.can_comment == True %}
-                                                <td class="text-center"><i class="fa fa-check"></i></td>
-                                            {% else %}
-                                                <td class="text-center"><i class="fa fa-times"></i></td>
-                                            {% endif %}
-                                            {% if right.enabled == True %}
-                                                <td class="text-center"><i class="fa fa-check-circle "></i></td>
-                                            {% else %}
-                                                <td class="text-center"><i class="fa fa-minus-circle "></i></td>
-                                            {% endif %}
-                                    	{% endfor %}
+                                          	<td><a href="{% url 'right-edit' right.id %}">{{right.id}}</a></td>
+                                              {% if right.grp_src %}
+                                          	<td class="text-center">{{right.grp_src}}</td>
+                                              {%else%}
+                                              <td class="text-center">-</td>
+                                              {% endif %}
+                                              {% if right.queue_dst %}
+                                              <td class="text-center">{{right.queue_dst}}</td>
+                                              {% else %}
+                                              <td class="text-center">-</td>
+                                              {% endif %}
+                                              {% if right.can_view == True %}
+                                                  <td class="text-center"><i class="fa fa-check"></i></td>
+                                              {% else %}
+                                                  <td class="text-center"><i class="fa fa-times"></i></td>
+                                              {% endif %}
+                                              {% if right.can_create == True %}
+                                                  <td class="text-center"><i class="fa fa-check"></i></td>
+                                              {% else %}
+                                                  <td class="text-center"><i class="fa fa-times"></i></td>
+                                              {% endif %}
+                                              {% if right.can_delete == True %}
+                                                  <td class="text-center"><i class="fa fa-check"></i></td>
+                                              {% else %}
+                                                  <td class="text-center"><i class="fa fa-times"></i></td>
+                                              {% endif %}
+                                              {% if right.can_edit == True %}
+                                                  <td class="text-center"><i class="fa fa-check"></i></td>
+                                              {% else %}
+                                                  <td class="text-center"><i class="fa fa-times"></i></td>
+                                              {% endif %}
+                                              {% if right.can_comment == True %}
+                                                  <td class="text-center"><i class="fa fa-check"></i></td>
+                                              {% else %}
+                                                  <td class="text-center"><i class="fa fa-times"></i></td>
+                                              {% endif %}
+                                              {% if right.enabled == True %}
+                                                  <td class="text-center"><i class="fa fa-check-circle "></i></td>
+                                              {% else %}
+                                                  <td class="text-center"><i class="fa fa-minus-circle "></i></td>
+                                              {% endif %}
+                                          </tr>
+                                      	{% endfor %}
                                     </tbody>
                                 </table>
                             </div>

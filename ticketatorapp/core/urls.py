@@ -51,27 +51,27 @@ urlpatterns = [
 
     # States
     url(r'^settings/state/$', vstates.list_state, name='state-list'),
-    url(r'^settings/state/create', vstates.manage_state, name='state-create'),
-    url(r'^settings/state/delete/(?P<state_id>\d+)?$', vstates.delete_state, name='state-delete'),
-    url(r'^settings/state/(?P<state_id>\d+)?$', vstates.manage_state, name='state-edit'),
+    url(r'^settings/state/create/$', vstates.manage_state, name='state-create'),
+    url(r'^settings/state/(?P<state_id>\d+)/$', vstates.manage_state, name='state-edit'),
+    url(r'^settings/state/delete/(?P<state_id>\d+)/$', vstates.delete_state, name='state-delete'),
 
-    # Companys
+    # Companies
     url(r'^settings/companies/$', vcompanies.list_companies, name='company-list'),
-    url(r'^settings/companies/create', vcompanies.manage_company, name='company-create'),
-    url(r'^settings/companies/(?P<company_id>\d+)?$',
+    url(r'^settings/companies/create/$', vcompanies.manage_company, name='company-create'),
+    url(r'^settings/companies/(?P<company_id>\d+)/$',
         vcompanies.manage_company, name='company-edit'),
 
     # Priorities
     url(r'^settings/priorities/$', vpriorities.list_priorities, name='priority-list'),
-    url(r'^settings/priorities/create', vpriorities.manage_priority, name='priority-create'),
-    url(r'^settings/priorities/(?P<priority_id>\d+)?$',
+    url(r'^settings/priorities/create/$', vpriorities.manage_priority, name='priority-create'),
+    url(r'^settings/priorities/(?P<priority_id>\d+)/$',
         vpriorities.manage_priority, name='priority-edit'),
 
     # Queues
     url(r'^settings/queue/$', vqueues.list_queues, name='queues-list'),
-    url(r'^settings/queue/create', vqueues.manage_queue, name='queues-create'),
-    url(r'^settings/queue/delete/(?P<queue_id>\d+)?$', vqueues.delete_queue, name='queue-delete'),
-    url(r'^settings/queue/(?P<queue_id>\d+)?$', vqueues.manage_queue, name='queues-edit'),
+    url(r'^settings/queue/create/$', vqueues.manage_queue, name='queues-create'),
+    url(r'^settings/queue/(?P<queue_id>\d+)/$', vqueues.manage_queue, name='queues-edit'),
+    url(r'^settings/queue/delete/(?P<queue_id>\d+)/$', vqueues.delete_queue, name='queue-delete'),
 
     # Tickets
     url(r'^tickets/(?P<assigned_state>\d+)?$$', vtickets.list_tickets, name='tickets-list'),
