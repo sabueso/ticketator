@@ -39,14 +39,14 @@ urlpatterns = [
 
     # Groups
     url(r'^settings/groups/$', vgroup.list_groups, name='group-list'),
-    url(r'^settings/groups/create', vgroup.manage_group, name='group-create'),
-    url(r'^settings/groups/(?P<group_id>\d+)?$', vgroup.manage_group, name='group-edit'),
+    url(r'^settings/groups/create/$', vgroup.manage_group, name='group-create'),
+    url(r'^settings/groups/(?P<group_id>\d+)/$', vgroup.manage_group, name='group-edit'),
 
     # Rights
     url(r'^settings/rights/$', vright.list_rights, name='right-list'),
-    url(r'^settings/rights/create', vright.manage_right, name='right-create'),
-    url(r'^settings/rights/(?P<right_id>\d+)?$', vright.manage_right, name='right-edit'),
-    url(r'^settings/rights/delete/(?P<right_id>\d+)?$',
+    url(r'^settings/rights/create/', vright.manage_right, name='right-create'),
+    url(r'^settings/rights/(?P<right_id>\d+)/$', vright.manage_right, name='right-edit'),
+    url(r'^settings/rights/delete/(?P<right_id>\d+)/$',
         vright.delete_right, name='right-delete'),
 
     # States
