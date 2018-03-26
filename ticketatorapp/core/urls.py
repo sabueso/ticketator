@@ -74,43 +74,42 @@ urlpatterns = [
     url(r'^settings/queue/delete/(?P<queue_id>\d+)/$', vqueues.delete_queue, name='queue-delete'),
 
     # Tickets
-    url(r'^tickets/(?P<assigned_state>\d+)?$$', vtickets.list_tickets, name='tickets-list'),
+    url(r'^tickets/$', vtickets.list_tickets, name='tickets-list'),
+    # List tickets filtering state
+    url(r'^tickets/state/(?P<state_id>\d+)/$', vtickets.list_tickets_state,
+        name='tickets-list-state'),
+    # List tickets filtering queue
+    url(r'^tickets/queue/(?P<queue_id>\d+)/$', vtickets.list_tickets_queue,
+        name='tickets-list-queue'),
+    # List tickets filtering label
     url(r'^tickets/labels/(?P<label>\w+)/$', vtickets.list_tickets_label,
         name='tickets-list-label'),
-    url(r'^tickets/create', vtickets.manage_ticket, name='tickets-create'),
-    url(r'^tickets/edit/(?P<ticket_id>\d+)?$',
-        vtickets.manage_ticket, name='tickets-edit'),
-    url(r'^tickets/view/(?P<ticket_id>\d+)?$',
-        vtickets.view_ticket, name='view_ticket'),
-    url(r'^tickets/delete/(?P<ticket_id>\d+)?$', vtickets.delete_ticket, name='tickets-delete'),
+    url(r'^tickets/create/$', vtickets.manage_ticket, name='tickets-create'),
+    url(r'^tickets/edit/(?P<ticket_id>\d+)/$', vtickets.manage_ticket, name='tickets-edit'),
+    url(r'^tickets/view/(?P<ticket_id>\d+)/$', vtickets.view_ticket, name='tickets-view'),
+    url(r'^tickets/delete/(?P<ticket_id>\d+)/$', vtickets.delete_ticket, name='tickets-delete'),
 
-    # Filtering states
-    url(r'^tickets/state/(?P<state_id>\d+)?$', vtickets.list_tickets, name='tickets-list-state'),
-    # Filtering queues
-    url(r'^tickets/queue/(?P<queue_id>\d+)?$', vtickets.list_tickets, name='tickets-list-state'),
     # Comments post
-    url(r'^tickets/add_comment/(?P<ticket_id>\d+)$',
+    url(r'^tickets/add_comment/(?P<ticket_id>\d+)/$',
         vtickets.add_comment_jx, name='tickets-add-comment'),
-    url(r'^tickets/get_comments/(?P<ticket_id>\d+)$',
+    url(r'^tickets/get_comments/(?P<ticket_id>\d+)/$',
         vtickets.get_comments_jx, name='tickets-get-comments'),
     url(r'^tickets/del_comment/$', vtickets.del_comment_jx, name='tickets-del-comment'),
     # Post percentage
     url(r'^tickets/set_percentage/(?P<ticket_id>\d+)/range/$',
         vtickets.set_percentage_jx, name='tickets-set-percentage'),
-    url(r'^tickets/state/(?P<state_id>\d+)?$', vtickets.list_tickets, name='tickets-list-state'),
-    url(r'^tickets/get_percentage/(?P<ticket_id>\d+)$',
+    url(r'^tickets/get_percentage/(?P<ticket_id>\d+)/$',
         vtickets.get_percentage_jx, name='tickets-get-percentage'),
 
     # Microtask post
-    url(r'^tickets/add_microtask/(?P<ticket_id>\d+)$',
+    url(r'^tickets/add_microtask/(?P<ticket_id>\d+)/$',
         vtickets.add_microtask_jx, name='tickets-add-microtask'),
-    url(r'^tickets/get_microtask/(?P<mk_id>\d+)$',
+    url(r'^tickets/get_microtask/(?P<mk_id>\d+)/$',
         vtickets.get_microtask_jx, name='tickets-get-microtask'),
-    url(r'^tickets/get_microtasks/(?P<ticket_id>\d+)$',
+    url(r'^tickets/get_microtasks/(?P<ticket_id>\d+)/$',
         vtickets.get_microtasks_jx, name='tickets-get-microtasks'),
     url(r'^tickets/del_microtask/$', vtickets.del_microtask_jx, name='tickets-del-microtasks'),
 
     # Search
     url(r'^search/$', vsearch.main_search, name='search'),
-
 ]
