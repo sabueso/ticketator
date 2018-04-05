@@ -106,6 +106,7 @@
             <div class="col-md-2 col-sm-12 col-xs-12 form-group">
               <div class="col-md-12 col-sm-12 col-xs-12">
                 <label class="pull-center">Queue</label>
+                {{ form_ticket.instance.id }}
               </div>
 
               <div class="col-md-12 col-sm-12 col-xs-12">
@@ -457,7 +458,14 @@
 
 {% block scripts %}
 <script>
-    var labels_input = document.querySelector('input[name=ticket-labels]'),
-    tagify = new Tagify(labels_input);
+  var labels_input = document.querySelector('input[name=ticket-labels]'),
+  tagify = new Tagify(labels_input);
 </script>
+
+{% if form_ticket.instance.id %}
+  <script>
+    var set_percentage_url = "{% url 'tickets-set-percentage' form_ticket.instance.id %}";
+    var get_percentage_url = "{% url 'tickets-get-percentage' form_ticket.instance.id %}";
+  </script>
+{% endif %}
 {% endblock %}

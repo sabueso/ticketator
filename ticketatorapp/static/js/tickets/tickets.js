@@ -60,7 +60,7 @@ $().ready(function() {
     {
      $.ajax({
             type: "POST",
-            url: "/tickets/set_percentage/"+idTicket_data+"/range/",
+            url: set_percentage_url,
             dataType: "json",
             data: { "range_value": final_value },
             success: function(data) {
@@ -76,7 +76,7 @@ $().ready(function() {
      $.ajax({
             type: "GET",
             async: false,
-            url: "/tickets/get_percentage/"+ticket_id+"",
+            url: get_percentage_url,
             dataType: "json",
             success: function(data) {
                     //console.log(data);

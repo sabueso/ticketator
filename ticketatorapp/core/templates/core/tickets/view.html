@@ -384,3 +384,10 @@
 
 
 {%endblock%}
+
+{% block scripts %}
+<script>
+  var set_percentage_url = "{% url 'tickets-set-percentage' form_ticket.instance.id %}";
+  var get_percentage_url = "{% url 'tickets-get-percentage' form_ticket.instance.id %}";
+</script>
+{% endblock %}

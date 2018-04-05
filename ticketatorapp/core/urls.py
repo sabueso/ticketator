@@ -68,8 +68,8 @@ urlpatterns = [
 
     # Queues
     url(r'^settings/queue/$', vqueues.list_queues, name='queue-list'),
-    url(r'^settings/queue/create/$', vqueues.manage_queue, name='queues-create'),
-    url(r'^settings/queue/(?P<queue_id>\d+)/$', vqueues.manage_queue, name='queues-edit'),
+    url(r'^settings/queue/create/$', vqueues.manage_queue, name='queue-create'),
+    url(r'^settings/queue/(?P<queue_id>\d+)/$', vqueues.manage_queue, name='queue-edit'),
     url(r'^settings/queue/delete/(?P<queue_id>\d+)/$', vqueues.delete_queue, name='queue-delete'),
 
     # Tickets
@@ -94,6 +94,7 @@ urlpatterns = [
     url(r'^tickets/get_comments/(?P<ticket_id>\d+)/$',
         vtickets.get_comments_jx, name='tickets-get-comments'),
     url(r'^tickets/del_comment/$', vtickets.del_comment_jx, name='tickets-del-comment'),
+
     # Post percentage
     url(r'^tickets/set_percentage/(?P<ticket_id>\d+)/range/$',
         vtickets.set_percentage_jx, name='tickets-set-percentage'),

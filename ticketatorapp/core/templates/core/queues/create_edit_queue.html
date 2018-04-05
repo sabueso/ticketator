@@ -17,9 +17,9 @@
 {%site_vars as vars %}
 <!--Test if we go to ticket/create or if we submit ticket/number_of_ticket-->
 {% if form.instance.id %}
-<form method='post' action="{% url 'queues-edit' form.instance.id %}" role="form">{% csrf_token %}
+<form method='post' action="{% url 'queue-edit' form.instance.id %}" role="form">{% csrf_token %}
 {% else %}
-<form method='post' action="{% url 'queues-create' %}" role="form">{% csrf_token %}
+<form method='post' action="{% url 'queue-create' %}" role="form">{% csrf_token %}
 {% endif %}
     <div class="row">
                 <div class="col-lg-8 col-md-offset-2">
