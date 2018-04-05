@@ -386,8 +386,13 @@
 {%endblock%}
 
 {% block scripts %}
-<script>
-  var set_percentage_url = "{% url 'tickets-set-percentage' form_ticket.instance.id %}";
-  var get_percentage_url = "{% url 'tickets-get-percentage' form_ticket.instance.id %}";
-</script>
+{% if form_ticket.instance.id %}
+  <script>
+    var set_percentage_url = "{% url 'tickets-set-percentage' form_ticket.instance.id %}";
+    var get_percentage_url = "{% url 'tickets-get-percentage' form_ticket.instance.id %}";
+    var get_comments_url = "{% url 'tickets-get-comments' form_ticket.instance.id %}";
+    var add_comment_url = "{% url 'tickets-add-comment' form_ticket.instance.id %}";
+    var del_comment_url = "{% url 'tickets-del-comment' %}";
+  </script>
+{% endif %}
 {% endblock %}

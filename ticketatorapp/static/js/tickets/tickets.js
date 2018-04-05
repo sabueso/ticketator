@@ -155,7 +155,7 @@ $().ready(function() {
         $.ajax({
             type: "GET",
             dataType: "json",
-            url: "/tickets/get_comments/"+idTicket_data+"",
+            url: get_comments_url,
             success: function(data) {
                         var dataparsed = (data);
                         //console.log(data);
@@ -195,7 +195,7 @@ $().ready(function() {
 
         $.ajax({
             type: "POST",
-            url: "/tickets/add_comment/"+idTicket_data+"",
+            url: add_comment_url,
             dataType: "json",
             data: { "message_text": $("#message_data").val() },
             success: function(data) {
@@ -220,8 +220,9 @@ $().ready(function() {
         var idActualMessage = $(this).closest("div#comment").find("input[name='idPMessage']").val();
         $.ajax({
             type: "POST",
-            url: "/tickets/del_comment/",
+            url: del_comment_url,
             dataType: "json",
+            // TODO: add ticket id to delete ticket url!
             data: { "message_id": idActualMessage, "ticket_id": idTicket_data},
             success: function(data) {
                             update_comments_new();
