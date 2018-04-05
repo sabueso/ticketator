@@ -176,3 +176,5 @@ GRAPH_MODELS = {
   'all_applications': True,
   'group_models': True,
 }
+
+LOGOUT_REDIRECT_URL = '/'

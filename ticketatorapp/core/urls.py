@@ -1,5 +1,4 @@
 from django.conf.urls import url
-
 from django.contrib.auth import views as auth_views
 
 # Import some modular views
@@ -27,7 +26,7 @@ urlpatterns = [
 
     # Auth
     url(r'^login/$', auth_views.login, {'template_name': 'auth/login.html'}, name='login'),
-    url(r'^logout/$', auth_views.logout_then_login, name='logout'),
+    url(r'^logout/$', auth_views.logout, name='logout'),
 
     # Users
     url(r'^settings/user/$', vusers.list_users, name='user-list'),
@@ -68,7 +67,7 @@ urlpatterns = [
         vpriorities.manage_priority, name='priority-edit'),
 
     # Queues
-    url(r'^settings/queue/$', vqueues.list_queues, name='queues-list'),
+    url(r'^settings/queue/$', vqueues.list_queues, name='queue-list'),
     url(r'^settings/queue/create/$', vqueues.manage_queue, name='queues-create'),
     url(r'^settings/queue/(?P<queue_id>\d+)/$', vqueues.manage_queue, name='queues-edit'),
     url(r'^settings/queue/delete/(?P<queue_id>\d+)/$', vqueues.delete_queue, name='queue-delete'),
