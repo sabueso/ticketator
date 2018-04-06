@@ -24,7 +24,9 @@
   {% block extend_css %}
   {% endblock %}
 
-  
+  <script>
+    var navbar_url =  "{% url 'user-set-collapsednavbar' %}";
+  </script>
   <script src="https://code.jquery.com/jquery-1.12.4.min.js"integrity="sha256-ZosEbRLbNQzLpnKIkEdrPv7lOy9C27hHQ+Xp8a4MxAQ=" crossorigin="anonymous"></script>
   {% include "dashboard/skel_js/navbar_settings_js" %}
   <script src=https://cdnjs.cloudflare.com/ajax/libs/marked/0.3.6/marked.min.js></script>
