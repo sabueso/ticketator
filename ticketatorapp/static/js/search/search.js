@@ -17,8 +17,7 @@ $().ready(function() {
     }
 
 
-    function render_search_results(data)
-    {
+    function render_search_results(data){
         				var dataparsed = (data);
                         //console.log(data);
                         //alert(data.length);
@@ -56,9 +55,10 @@ $().ready(function() {
 	//Send search data
     $('#search-btn').click(function(){
       //console.log('am i called');
+      var search_url = $(this).attr("data-url");
         $.ajax({
             type: "POST",
-            url: "/search/",
+            url: search_url,
             dataType: "json",
             data: {
                     "subject_text": $("#subject").val(),
