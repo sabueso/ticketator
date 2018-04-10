@@ -371,7 +371,7 @@ $().ready(function() {
       });
     }
 
-    $('#tblmicrotasks ').on("click", ".edit-mk", function(){
+    $('#tblmicrotasks').on("click", ".edit-mk", function(){
       //console.log('am i called');
      var idActualMK = $(this).closest("td#buttons").find("input[name='idmk']").val();
      var edit_mk_url = $(this).attr("data-url");
