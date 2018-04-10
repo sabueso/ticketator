@@ -111,5 +111,6 @@ urlpatterns = [
     url(r'^tickets/del_microtask/$', vtickets.del_microtask_jx, name='tickets-del-microtasks'),
 
     # Search
-    url(r'^search/$', vsearch.main_search, name='search'),
+    # url(r'^search/$', vsearch.main_search, name='search'),
+    url(r'^search/$', vsearch.search, name='search'),
 ]
