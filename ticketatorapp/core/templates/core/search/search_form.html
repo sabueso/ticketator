@@ -1,26 +1,22 @@
 {% extends "dashboard/index.html" %}
 {% load humanize %}
 {% load staticfiles %}
+{% load widget_tweaks %}
 
-  {% block extend_css%}
-  <link href="{% static "css/tickets-list-custom.css" %}" rel="stylesheet">
-  {% endblock%}
+{% block extend_css%}
+  <link href="{% static 'css/tickets-list-custom.css' %}" rel="stylesheet">
+{% endblock%}
 
-  {% block extend_js%}
-  <script type="text/javascript" src="{% static "js/search/search.js" %}"></script>
+{% block extend_js%}
   {% include "dashboard/skel_js/pnotify_js" %}
-  {% endblock%}
+{% endblock%}
 
 
-{%block content %}
-
+{% block content %}
 {% load core_settings_data %}
 
 <div class="row">
-
-  <!--<div class="col-md-12 col-sm-12 col-xs-12">-->
   <div class="x_panel">
-
     <div class="x_title">
       <h2>Search tickets</h2>
       <ul class="nav navbar-right panel_toolbox">
@@ -29,7 +25,6 @@
     </div>
 
     <div class="x_content">
-
       <!--Center side: results-->
       <div class="col-md-10 col-sm-12 col-xs-12 form-group">
         <div class="table-responsive">
@@ -48,7 +43,7 @@
               </tr>
             </thead>
             <tbody id="tbodysearch">
-              {% for ticket in tickets_info.data %}
+              {% for ticket in tickets_filter.qs %}
               <tr class="odd gradeX">
                 <td class="text-center" style="vertical-align:middle"><a href="{% url 'tickets-view' ticket.id %}">{{ticket.id}}</a></td>
                 <td class="text-center" style="vertical-align:middle"><a href="{% url 'tickets-view' ticket.id %}">{{ticket.subject}}</a></td>
@@ -64,119 +59,80 @@
                     {%if ticket.percentage <= 60 and ticket.percentage >= 40 %} bg-orange {%endif%}
                     {%if ticket.percentage <= 100 and ticket.percentage >= 70 %} bg-green {%endif%}"
                     role="progressbar" data-transitiongoal="{{ticket.percentage}}">
+                    </div>
                   </div>
-                </div>
-                <div class="percentage_range" >
-                  <small>{{ticket.percentage}}%</small>
-                </div>
-              </td>
-            </td>
-            <td class="text-center" style="vertical-align:middle">{{ticket.assigned_prio}}</td>
-            {% endfor %}
-          </tbody>
-        </table>
-        {% paginate_menu tickets_info.pagination tickest_info.query %}
+                  <div class="percentage_range" >
+                    <small>{{ticket.percentage}}%</small>
+                  </div>
+                </td>
+                <td class="text-center" style="vertical-align:middle">{{ticket.assigned_prio}}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          {% paginate_menu tickets_info.pagination tickest_info.query %}
+        </div>
       </div>
+
+      <!--Left side: criteria-->
+      <form method="get">
+        <div class="col-md-2 col-sm-12 col-xs-12 form-group">
+          <div class="form-group">
+            <div class="col-md-9 col-sm-9 col-xs-12">
+              <label class="control-label col-md-3 col-sm-3 col-xs-12">Subject </label>
+            </div>
+            <div class="col-md-9 col-sm-9 col-xs-12">
+              {% render_field tickets_filter.form.subject class="form-control" placeholder="Subject data" %}
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="col-md-9 col-sm-9 col-xs-12">
+              <label class="control-label col-md-3 col-sm-3 col-xs-12">Body </label>
+            </div>
+            <div class="col-md-9 col-sm-9 col-xs-12">
+              {% render_field tickets_filter.form.body class="form-control" placeholder="Body data" %}
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="col-md-9 col-sm-9 col-xs-12">
+              <label class="control-label col-md-3 col-sm-3 col-xs-12">State </label>
+            </div>
+            <div class="col-md-9 col-sm-9 col-xs-12">
+              {% render_field tickets_filter.form.assigned_state class="form-control" %}
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="col-md-9 col-sm-9 col-xs-12">
+              <label class="control-label col-md-3 col-sm-3 col-xs-12">Creator </label>
+            </div>
+            <div class="col-md-9 col-sm-9 col-xs-12">
+              {% render_field tickets_filter.form.create_user class="form-control" %}
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="col-md-9 col-sm-9 col-xs-12">
+              <label class="control-label col-md-3 col-sm-3 col-xs-12">Responsible </label>
+            </div>
+            <div class="col-md-9 col-sm-9 col-xs-12">
+              {% render_field tickets_filter.form.assigned_user class="form-control" %}
+            </div>
+          </div>
+
+          <div class="clearfix"></div>
+
+          <div class="form-group">
+            <div class="clearfix"></div>
+            <div class="col-md-9 col-sm-9 col-xs-12">
+              <button type="submit" id="search-btn" class="btn btn-sm btn-success btn-block" style="margin-top: 15px;" data-url="{% url 'search' %}">Search</button>
+            </div>
+          </div>
+        </div>
+      </form>
     </div>
-
-
-
-    <!--Left side: criteria-->
-    <div class="col-md-2 col-sm-12 col-xs-12 form-group">
-
-      <div class="form-group">
-        <div class="col-md-9 col-sm-9 col-xs-12">
-          <label class="control-label col-md-3 col-sm-3 col-xs-12">Subject </label>
-        </div>
-        <div class="col-md-9 col-sm-9 col-xs-12">
-          <input type="text" id="subject" placeholder="Subject data"  class="form-control">
-        </div>
-      </div>
-
-      <div class="form-group">
-        <div class="col-md-9 col-sm-9 col-xs-12">
-          <label class="control-label col-md-3 col-sm-3 col-xs-12">Body </label>
-        </div>
-        <div class="col-md-9 col-sm-9 col-xs-12">
-          <input type="text" id="body" placeholder="Body data"  class="form-control">
-        </div>
-      </div>
-
-      <div class="form-group">
-        <div class="col-md-9 col-sm-9 col-xs-12">
-          <label class="control-label col-md-3 col-sm-3 col-xs-12">State </label>
-        </div>
-        <div class="col-md-9 col-sm-9 col-xs-12">
-          <select class="form-control pointer" id="id_status" name="ticket-status" >
-            <!--<option disabled selected value> -- select an option -- </option>-->
-            <option value="" selected >--</option>
-            {% for status_tk in common_data.status_info %}
-            {%if status_tk.id  == form_ticket.instance.assigned_user.id %}
-            <option value="{{status_tk.id}}" selected >{{status_tk.name}}</option>
-            {%else%}
-            <option value="{{status_tk.id}}">{{status_tk.name}}</option>
-            {%endif%}
-            {%endfor%}
-          </select>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <div class="col-md-9 col-sm-9 col-xs-12">
-          <label class="control-label col-md-3 col-sm-3 col-xs-12">Creator </label>
-        </div>
-        <div class="col-md-9 col-sm-9 col-xs-12">
-          <select class="form-control pointer" id="id_create_user" name="ticket-create_user" >
-            <!--<option disabled selected value> -- select an option -- </option>-->
-            <option value="" selected >--</option>
-            {% for user_resp in common_data.users_info %}
-            {%if user_resp.id  == form_ticket.instance.assigned_user.id %}
-            <option value="{{user_resp.id}}" selected >{{user_resp.first_name}} {{user_resp.last_name}}</option>
-            {%else%}
-            <option value="{{user_resp.id}}">{{user_resp.first_name}} {{user_resp.last_name}}</option>
-            {%endif%}
-            {%endfor%}
-          </select>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <div class="col-md-9 col-sm-9 col-xs-12">
-          <label class="control-label col-md-3 col-sm-3 col-xs-12">Responsible </label>
-        </div>
-        <div class="col-md-9 col-sm-9 col-xs-12">
-          <select class="form-control pointer" id="id_assigned_user" name="ticket-assigned_user" >
-            <!--<option disabled selected value> -- select an option -- </option>-->
-            <option value="" selected >--</option>
-            {% for user_resp in common_data.users_info %}
-            {%if user_resp.id  == form_ticket.instance.assigned_user.id %}
-            <option value="{{user_resp.id}}" selected >{{user_resp.first_name}} {{user_resp.last_name}}</option>
-            {%else%}
-            <option value="{{user_resp.id}}">{{user_resp.first_name}} {{user_resp.last_name}}</option>
-            {%endif%}
-            {%endfor%}
-          </select>
-        </div>
-      </div>
-
-      <div class="clearfix"></div>
-
-      <div class="form-group">
-        <div class="clearfix"></div>
-        <div class="col-md-9 col-sm-9 col-xs-12">
-          <button type="button" id="search-btn" class="btn btn-sm btn-success btn-block" style="margin-top: 15px;" data-url="{% url 'search' %}">Search</button>
-        </div>
-      </div>
-
-    </div>
-
   </div>
-
-</div>
-
-</div>
-</div>
-
-
 </div>
 {% endblock %}

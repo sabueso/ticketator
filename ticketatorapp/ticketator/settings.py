@@ -39,6 +39,8 @@ INSTALLED_APPS = [
     'django_extensions',
     'core',
     'raven.contrib.django.raven_compat',
+    'django_filters',
+    'widget_tweaks'
 ]
 
 MIDDLEWARE_CLASSES = [
