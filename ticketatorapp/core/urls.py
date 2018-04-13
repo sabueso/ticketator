@@ -14,6 +14,7 @@ from .views import (
     states as vstates,
     tickets as vtickets,
     users as vusers,
+    calendar as vcalendar,
 )
 
 
@@ -111,6 +112,8 @@ urlpatterns = [
     url(r'^tickets/del_microtask/$', vtickets.del_microtask_jx, name='tickets-del-microtasks'),
 
     # Search
-    # url(r'^search/$', vsearch.main_search, name='search'),
     url(r'^search/$', vsearch.search, name='search'),
+
+    # Calendar
+    url(r'^calendar/$', vcalendar.view_calendar, name='calendar'),
 ]
