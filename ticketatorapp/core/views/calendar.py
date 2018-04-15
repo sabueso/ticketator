@@ -12,12 +12,12 @@ def view_calendar(request):
 
 
 def get_events(request):
-    if request.method == 'GET': # and request.is_ajax():
+    if request.method == 'GET' and request.is_ajax():
+        dict = []
         tickets = Ticket.objects.filter(assigned_user=request.user)
+
         for ticket in tickets:
-            dict = [
-                ticket.events_as_json()
-            ]
+            dict.append(ticket.events_as_json())
         return JsonResponse(dict, safe=False)
     else:
-        return HttpResponse(status_code=405)
+        return HttpResponse(status=405)
