@@ -116,4 +116,5 @@ urlpatterns = [
 
     # Calendar
     url(r'^calendar/$', vcalendar.view_calendar, name='calendar'),
+    url(r'^calendar/get_events/$', vcalendar.get_events, name='get_events'),
 ]

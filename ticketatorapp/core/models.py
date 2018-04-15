@@ -265,6 +265,15 @@ class Ticket(TimeStampedModelMixin):
             assigned_user_data=self.str_assigned_user_name(),
         )
 
+    def events_as_json(self):
+        return dict(
+            id = str(self.id),
+            start = str(self.created.strftime('%Y-%m-%d')),
+            title = str(self.subject.encode('utf-8')),
+            body = str(self.body.encode('utf-8')),
+            state_data = str(self.assigned_state.name),
+        )
+
 
 # => Attachments
 #  Method to store tickets attachments inside folders called with related ticket id
