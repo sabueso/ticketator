@@ -3,7 +3,7 @@
 
 {% block extend_css %}
   <link rel="stylesheet" href="{% static 'css/calendar/fullcalendar.min.css' %}" />
-  <link rel="stylesheet" href="{% static 'css/calendar/fullcalendar.print.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/calendar/fullcalendar.print.css' %}" media="print" />
 {% endblock %}
 
 {% block content %}
@@ -35,4 +35,7 @@
 {% block scripts %}
   <script src="{% static 'js/calendar/fullcalendar.min.js' %}"></script>
   <script src="{% static 'js/calendar/custom.js' %}"></script>
+  <script>
+    var get_events_url = "{% url 'get_events' %}";
+  </script>
 {% endblock %}
