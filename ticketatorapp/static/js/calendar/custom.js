@@ -26,6 +26,9 @@ $(function() {
           '<strong>Status: </strong>' + event.state_data,
         trigger: 'hover'
       });
+    },
+    eventClick: function(event) {
+      event.url
     }
   });
 });

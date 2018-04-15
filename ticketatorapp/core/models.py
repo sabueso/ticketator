@@ -4,8 +4,8 @@ from __future__ import unicode_literals
 import os
 
 from django.db import models
-
 from django.forms import ModelForm
+from django.urls import reverse
 # Added imports
 from django.contrib.auth.models import User, Group
 from django.core.exceptions import ValidationError
@@ -272,6 +272,7 @@ class Ticket(TimeStampedModelMixin):
             title = str(self.subject.encode('utf-8')),
             body = str(self.body.encode('utf-8')),
             state_data = str(self.assigned_state.name),
+            url = str(reverse('tickets-view', args=(self.id,)))
         )
 
 
