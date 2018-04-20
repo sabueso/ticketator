@@ -16,13 +16,13 @@ $(function() {
     selectable: true,
     eventRender: function(event, element) {
       element.popover({
-        placement: 'bottom',
+        placement: 'top',
         html: true,
         animation: true,
         delay: 300,
         title: event.title,
         content:
-          '<strong>Description: </strong>' + event.body + '<br />' +
+          '<strong>Description: </strong>' + event.body.substr(0, 100) + '...' + '<br />' +
           '<strong>Status: </strong>' + event.state_data,
         trigger: 'hover'
       });
