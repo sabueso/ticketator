@@ -275,6 +275,7 @@ def del_comment_jx(request):
         raise Http404
 
 
+@login_required
 def get_comments_jx(request, ticket_id=None):
     """'
     As we comment in modules.py, in as_json function, serialize do not work with nested object
@@ -284,6 +285,10 @@ def get_comments_jx(request, ticket_id=None):
     of-model-objects-in-django-python
     we can return all the data directly as a JSON an treat it in the ajax side
     """
+    user_object_rights = rights.get_rights_for_ticket(
+        user=request.user, queue=None, ticket_id=ticket_id)
+    if not (user_object_rights.can_view or request.user.is_superuser):
+        raise Http404
     qry = Comments.objects.filter(ticket_rel=ticket_id).order_by('-id')
     data = [ob.as_json(request) for ob in qry]
     return JsonResponse(data, safe=False)
